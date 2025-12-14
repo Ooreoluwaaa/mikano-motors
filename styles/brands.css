@@ -12,7 +12,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ===== HEADER & NAVIGATION ===== */
 .header {
   background-color: #fff;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -151,7 +150,6 @@ body {
   margin-bottom: 60px;
 }
 
-/* <CHANGE> Changed to horizontal tab system with clickable feature icons */
 .feature-icons-row {
   display: flex;
   justify-content: center;
@@ -196,7 +194,6 @@ body {
   transform: scale(1.05);
 }
 
-/* <CHANGE> Feature content banner displays active content only */
 .feature-content-banner {
   background-color: #c8102e;
   padding: 60px 60px;
@@ -239,8 +236,6 @@ body {
   }
 }
 
-/* ... existing code ... */
-/* ===== FOOTER ===== */
 .footer {
   background-color: #f5f5f5;
   color: #1a1a1a;
@@ -253,8 +248,7 @@ body {
   gap: 80px;
   margin-bottom: 60px;
   max-width: 1400px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto 60px;
 }
 
 .footer-section {
@@ -313,6 +307,44 @@ body {
 .company-links li a {
   font-size: 15px;
   font-weight: 400;
+}
+
+.newsletter-form {
+  display: block;
+  margin-top: 15px;
+}
+
+.newsletter-form input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+.newsletter-form button {
+  background-color: transparent;
+  color: #1a1a1a;
+  border: 2px solid #1a1a1a;
+  padding: 12px 30px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.newsletter-form button::after {
+  content: ' →';
+  margin-left: 8px;
+}
+
+.newsletter-form button:hover {
+  background-color: #c8102e;
+  color: #ffffff;
+  border-color: #c8102e;
 }
 
 .contact-item {
@@ -375,36 +407,47 @@ body {
   transform: scale(1.1);
 }
 
-.newsletter-form {
-  display: flex;
-  gap: 10px;
-  margin-top: 15px;
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 40px;
+  }
+
+  .carousel-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .features-hover-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .feature-item {
+    flex: 1 1 calc(33.333% - 1px);
+    min-width: 200px;
+  }
+
+  .news-wrapper {
+    min-height: 500px;
+  }
+
+  .news-image {
+    min-height: 500px;
+  }
+
+  .news-content {
+    padding: 60px 60px;
+  }
+
+  .news-content h2 {
+    font-size: 30px;
+  }
+
+  .footer-content {
+    gap: 50px;
+  }
 }
 
-.newsletter-form input {
-  flex: 1;
-  padding: 12px 15px;
-  border: 2px solid #333;
-  border-radius: 5px;
-  font-size: 14px;
-}
-
-.newsletter-form button {
-  padding: 12px 30px;
-  background-color: transparent;
-  border: 2px solid #333;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s ease;
-}
-
-.newsletter-form button:hover {
-  background-color: #333;
-  color: #fff;
-}
-
-/* ===== RESPONSIVE DESIGN ===== */
 @media (max-width: 1024px) {
   .container {
     padding: 0 40px;
