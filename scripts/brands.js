@@ -25,7 +25,6 @@ featureButtons.forEach((btn, index) => {
     });
 });
 
-// Optional: Hide banner when mouse leaves entire section
 const featuresSection = document.querySelector('.features-section');
 featuresSection.addEventListener('mouseleave', () => {
     featureBanner.style.display = 'none';

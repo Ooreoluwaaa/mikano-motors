@@ -8,7 +8,7 @@ if (menuToggle) {
     });
 }
 
-// ===== HERO CAROUSEL =====
+// HERO CAROUSEL 
 const heroImages = [
     './assets/image1.png',
     './assets/image2.jpg',
@@ -67,7 +67,7 @@ if (nextSlideBtn) {
 // Start auto-advance hero carousel
 resetHeroAutoSlide();
 
-// ===== NEWS CAROUSEL =====
+//  NEWS CAROUSEL 
 const newsData = [
     {
         image: './assets/image1.png',
@@ -123,7 +123,7 @@ setInterval(() => {
     updateNewsSlide(currentNewsSlide);
 }, 7000);
 
-// ===== NEWSLETTER FORM =====
+// NEWSLETTER FORM 
 const newsletterForm = document.getElementById('newsletter-form');
 
 if (newsletterForm) {
@@ -131,14 +131,13 @@ if (newsletterForm) {
         e.preventDefault();
         const emailInput = newsletterForm.querySelector('input[type="email"]');
         const email = emailInput.value;
-        
-        // Here you would typically send this to your backend
+    
         alert(`Thank you for subscribing! We'll send updates to ${email}`);
         emailInput.value = '';
     });
 }
 
-// ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+// SMOOTH SCROLL FOR ANCHOR LINKS 
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
