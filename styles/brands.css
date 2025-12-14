@@ -1,0 +1,677 @@
+ * {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  line-height: 1.6;
+  background-color: #f5f5f5;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER & NAVIGATION ===== */
+.header {
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.logo img {
+  width: 220px;
+  height: auto;
+  object-fit: contain;
+}
+
+.nav {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #4a4a4a;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  padding: 8px 12px;
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background-color: #c8102e;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #c8102e;
+}
+
+.nav-link:hover::after {
+  width: 80%;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #333;
+}
+
+.brands-hero-section {
+  background-color: #1a1a1a;
+  padding: 100px 0 80px;
+  text-align: center;
+  border-radius: 0 0 40px 40px;
+  margin-bottom: 60px;
+}
+
+.brands-hero-title {
+  font-size: 52px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 25px;
+  line-height: 1.2;
+}
+
+.brands-hero-text {
+  font-size: 18px;
+  color: #e0e0e0;
+  line-height: 1.8;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.brand-cards-section {
+  padding: 80px 0;
+  background-color: #f5f5f5;
+}
+
+.brand-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.brand-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-card a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 10px 40px;
+}
+
+.brand-card img {
+  width: 80%;
+  height: auto;
+  max-height: 200px;
+  border-radius: 30px;
+}
+
+.features-section {
+  background-color: #f5f5f5;
+  padding: 0;
+  margin-bottom: 60px;
+}
+
+/* <CHANGE> Changed to horizontal tab system with clickable feature icons */
+.feature-icons-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 60px 0 0 0;
+  flex-wrap: wrap;
+}
+
+.feature-icon-btn {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.feature-icon-btn img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+.feature-icon-btn.active {
+  background-color: #c8102e;
+  box-shadow: 0 0 0 8px rgba(200, 16, 46, 0.2);
+  transform: scale(1.1);
+}
+
+.feature-icon-btn.active img {
+  filter: brightness(0) invert(1);
+}
+
+.feature-icon-btn:hover {
+  transform: scale(1.05);
+}
+
+/* <CHANGE> Feature content banner displays active content only */
+.feature-content-banner {
+  background-color: #c8102e;
+  padding: 60px 60px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.feature-content {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.feature-content.active {
+  display: block;
+}
+
+.feature-content h3 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.feature-content p {
+  font-size: 16px;
+  color: #ffffff;
+  line-height: 1.7;
+  max-width: 1000px;
+  margin: 0 auto;
+  opacity: 0.95;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ... existing code ... */
+/* ===== FOOTER ===== */
+.footer {
+  background-color: #f5f5f5;
+  color: #1a1a1a;
+  padding: 80px 60px 40px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 80px;
+  margin-bottom: 60px;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.footer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-section h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #bbb;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.footer-section p {
+  font-size: 15px;
+  color: #1a1a1a;
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+.footer-section a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #1a1a1a;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+  color: #c8102e;
+}
+
+.footer-section a img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.company-links {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 30px;
+}
+
+.company-links li {
+  margin-bottom: 0;
+}
+
+.company-links li a {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.contact-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contact-item p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.contact-divider {
+  border: none;
+  border-top: 2px solid #999;
+  margin: 25px 0 20px 0;
+  width: 100%;
+  display: block;
+}
+
+.showroom-hours {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.social-links {
+  display: flex;
+  gap: 20px;
+  justify-content: flex-start;
+  margin-top: 25px;
+}
+
+.social-link {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.social-link img {
+  width: 30px;
+  height: 30px;
+  transition: transform 0.3s ease;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.social-link:hover img {
+  transform: scale(1.1);
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 12px 15px;
+  border: 2px solid #333;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.newsletter-form button {
+  padding: 12px 30px;
+  background-color: transparent;
+  border: 2px solid #333;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.newsletter-form button:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 40px;
+  }
+
+  .brands-hero-section {
+    border-radius: 0 0 30px 30px;
+  }
+
+  .brands-hero-title {
+    font-size: 44px;
+  }
+
+  .brand-cards-grid {
+    gap: 30px;
+  }
+
+  .brand-card {
+    height: 250px;
+  }
+
+  .feature-icons-row {
+    gap: 30px;
+  }
+
+  .feature-icon-btn {
+    width: 90px;
+    height: 90px;
+  }
+
+  .feature-icon-btn img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .feature-content h3 {
+    font-size: 28px;
+  }
+
+  .feature-content-banner {
+    padding: 50px 40px;
+  }
+
+  .footer {
+    padding: 60px 40px 30px;
+  }
+
+  .footer-content {
+    gap: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 25px;
+  }
+
+  .header-content {
+    padding: 15px 0;
+  }
+
+  .logo img {
+    width: 150px;
+  }
+
+  .nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .nav.active {
+    display: flex;
+  }
+
+  .nav-link {
+    font-size: 15px;
+    padding: 12px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .brands-hero-section {
+    padding: 70px 0 50px;
+    border-radius: 0 0 25px 25px;
+    margin-bottom: 40px;
+  }
+
+  .brands-hero-title {
+    font-size: 36px;
+  }
+
+  .brands-hero-text {
+    font-size: 16px;
+  }
+
+  .brand-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .brand-card {
+    height: 220px;
+  }
+
+  .brand-card a {
+    padding: 30px 20px;
+  }
+
+  .brand-card img {
+    max-height: 150px;
+  }
+
+  .feature-icons-row {
+    gap: 20px;
+    padding: 40px 0 0 0;
+  }
+
+  .feature-icon-btn {
+    width: 80px;
+    height: 80px;
+  }
+
+  .feature-icon-btn img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .feature-content-banner {
+    padding: 40px 25px;
+  }
+
+  .feature-content h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+
+  .feature-content p {
+    font-size: 14px;
+  }
+
+  .footer {
+    padding: 50px 25px 30px;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+  }
+
+  .company-links {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo img {
+    width: 120px;
+  }
+
+  .brands-hero-section {
+    padding: 50px 0 40px;
+    border-radius: 0 0 20px 20px;
+    margin-bottom: 30px;
+  }
+
+  .brands-hero-title {
+    font-size: 28px;
+  }
+
+  .brands-hero-text {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .brand-cards-grid {
+    gap: 20px;
+  }
+
+  .brand-card {
+    height: 200px;
+    border-radius: 15px;
+  }
+
+  .brand-card a {
+    padding: 20px 15px;
+  }
+
+  .brand-card img {
+    max-height: 120px;
+  }
+
+  .feature-icons-row {
+    gap: 15px;
+    padding: 30px 0 0 0;
+  }
+
+  .feature-icon-btn {
+    width: 70px;
+    height: 70px;
+  }
+
+  .feature-icon-btn img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .feature-content-banner {
+    padding: 30px 15px;
+  }
+
+  .feature-content h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .feature-content p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .footer {
+    padding: 40px 15px 25px;
+  }
+
+  .footer-content {
+    gap: 25px;
+    margin-bottom: 30px;
+  }
+
+  .footer-section h3 {
+    font-size: 14px;
+  }
+
+  .footer-section p {
+    font-size: 14px;
+  }
+
+  .company-links {
+    grid-template-columns: 1fr;
+    gap: 8px 15px;
+  }
+
+  .contact-item {
+    margin-bottom: 12px;
+  }
+
+  .social-links {
+    gap: 15px;
+  }
+
+  .social-link img {
+    width: 25px;
+    height: 25px;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+}
